@@ -1,0 +1,41 @@
+:root { --blue: #003366; --white: #ffffff; --grey: #f0f4f8; }
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--grey); overflow-x: hidden; }
+.hidden { display: none !important; }
+
+/* Hero / Landing */
+.hero { height: 100vh; background: linear-gradient(rgba(0,51,102,0.7), rgba(0,51,102,0.7)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; padding: 20px; text-align: center; }
+
+/* Dashboard Header */
+header { background: var(--blue); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+nav button { background: rgba(255,255,255,0.1); border: 1px solid white; color: white; padding: 5px 10px; margin-left: 5px; cursor: pointer; border-radius: 4px; }
+
+/* Layout Containers */
+.container { width: 95%; max-width: 1000px; margin: 20px auto; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.grid-8 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+/* Buttons & Inputs */
+.drop-btn { padding: 15px; border: 2px solid var(--blue); background: white; color: var(--blue); font-weight: bold; cursor: pointer; text-align: left; border-radius: 5px; }
+.drop { padding: 15px; border: 1px solid #ccc; border-top: none; background: #fafafa; border-radius: 0 0 5px 5px; }
+.btn-blue { background: var(--blue); color: white; border: none; padding: 15px; cursor: pointer; font-weight: bold; border-radius: 5px; width: 100%; transition: 0.3s; }
+.btn-blue:hover { background: #004488; }
+.add-btn { background: #e2e8f0; border: 1px solid #cbd5e1; padding: 8px; margin-top: 10px; cursor: pointer; width: 100%; }
+
+input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 16px; /* Prevents auto-zoom on iOS */ }
+
+/* Table Responsiveness */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 400px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+
+/* MOBILE RESPONSIVE RULES */
+@media (max-width: 768px) {
+    .grid-8 { grid-template-columns: 1fr; /* Stack buttons vertically on mobile */ }
+    .hero h1 { font-size: 1.8rem; }
+    header { flex-direction: column; gap: 10px; }
+    .btn-publish { grid-column: span 1 !important; }
+}
+
+@media (max-width: 480px) {
+    nav button { padding: 5px; font-size: 12px; }
+    .container { padding: 10px; width: 98%; }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Exam Portal | Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <section id="p-landing" class="screen">
+        <div class="hero">
+            <h1>Smart Exam Portal</h1>
+            <button class="btn-blue" onclick="showScreen('p-auth')">Get Started</button>
+        </div>
+    </section>
+
+    <section id="p-auth" class="screen hidden">
+    <div class="container">
+        <div class="card" id="auth-box">
+            <h2 id="auth-header">Admin Login</h2>
+            <div id="auth-inputs">
+                <input type="text" id="auth-user" placeholder="Choose Username">
+                <input type="email" id="auth-email" placeholder="Email Address">
+                <input type="password" id="auth-pass" placeholder="Password">
+            </div>
+            <button class="btn-blue" id="auth-btn" onclick="handleAuth()">Login</button>
+            
+            <p id="toggle-text" style="margin-top:15px; font-size:14px;">
+                No account? <span onclick="toggleAuthMode(true)" style="color:blue; cursor:pointer; font-weight:bold;">Create Account</span>
+            </p>
+            <div id="auth-error" style="color:red; margin-top:10px; font-size:14px;"></div>
+        </div>
+    </div>
+</section>
+
+    <section id="p-dash" class="screen hidden">
+        <header>
+            <div id="greet">Portal Admin</div>
+            <nav id="main-nav">
+                <button onclick="showTab('t-new')">New</button>
+                <button onclick="showTab('t-subs')">Subs</button>
+                <button onclick="showTab('t-recs')">Recs</button>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div id="t-new" class="tab">
+                <div class="grid-8">
+                    <button class="drop-btn" onclick="toggleD('d-id')">1. Exam Identifier</button>
+                    <div id="d-id" class="drop hidden"><input type="text" id="ex-id" placeholder="Exam Name"></div>
+
+                    <button class="drop-btn" onclick="toggleD('d-info')">2. Exam Info</button>
+                    <div id="d-info" class="drop hidden"><textarea id="ex-info" placeholder="Instructions"></textarea></div>
+
+                    <button class="drop-btn" onclick="toggleD('d-det')">3. Details</button>
+                    <div id="d-det" class="drop hidden"><div id="det-list"></div><button class="add-btn" onclick="addDet()">+ Add Detail</button></div>
+
+                    <button class="drop-btn" onclick="toggleD('d-obj')">4. Create Objectives</button>
+                    <div id="d-obj" class="drop hidden">
+                        <div id="obj-list"></div>
+                        <button class="add-btn" onclick="addObj()">+ Add Objective</button>
+                        <br><br>Mark per Q: <input type="number" id="obj-mark" value="1" style="width:60px">
+                    </div>
+
+                    <button class="drop-btn" onclick="toggleD('d-th')">5. Create Theory</button>
+                    <div id="d-th" class="drop hidden">
+                        <textarea id="th-instr" placeholder="GENERAL THEORY INSTRUCTIONS"></textarea>
+                        <div id="th-list"></div>
+                        <button class="add-btn" onclick="addTh()">+ Add Theory Question</button>
+                    </div>
+
+                    <button class="drop-btn" onclick="toggleD('d-time')">6. Time Limit</button>
+                    <div id="d-time" class="drop hidden">
+                        <div class="time-inputs">
+                            <input type="number" id="h" placeholder="HH">
+                            <input type="number" id="m" placeholder="MM">
+                            <input type="number" id="s" placeholder="SS">
+                        </div>
+                    </div>
+
+                    <button class="drop-btn" onclick="toggleD('d-score')">7. Overall Score</button>
+                    <div id="d-score" class="drop hidden"><input type="number" id="max-score" placeholder="Total Mark"></div>
+
+                    <button class="btn-blue btn-publish" onclick="publish()">8. Create Link</button>
+                </div>
+                <div id="link-box"></div>
+            </div>
+
+            <div id="t-subs" class="tab hidden"><div id="subs-container"></div></div>
+            <div id="t-recs" class="tab hidden">
+                <div class="table-scroll">
+                    <table id="rec-table" border="1">
+                        <thead><tr><th>Name</th><th>Obj</th><th>Theory</th><th>Total</th></tr></thead>
+                        <tbody id="rec-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="p-exam" class="screen hidden">
+        <div id="countdown" class="hidden">5</div>
+        <div class="exam-container">
+            <h2 id="timer">00:00:00</h2>
+            <div id="exam-ui"></div>
+            <button class="btn-blue" onclick="finish()">Submit Exam</button>
+        </div>
+    </section>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
